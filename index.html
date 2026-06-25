@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="description" content="Autofahrer – weiche Containern aus und fahre so weit wie möglich!" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Autofahrer" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Autofahrer</title>
+</head>
+<body>
+
+  <!-- Startbildschirm -->
+  <div id="screen-start" class="screen active">
+    <div class="start-content">
+      <div class="logo">
+        <span class="logo-icon">🚗</span>
+        <h1>Autofahrer</h1>
+        <p class="tagline">Weiche den Containern aus!</p>
+      </div>
+      <div class="highscore-display">
+        <span class="hs-label">Bestleistung</span>
+        <span id="start-highscore">0 m</span>
+      </div>
+      <button id="btn-start" class="btn-primary">Spiel starten</button>
+      <div class="controls-hint">
+        <div class="hint-row"><span class="key">←→</span> oder <span class="key">A D</span> Spur wechseln</div>
+        <div class="hint-row"><span class="touch-hint">👆 Tippen</span> zum Wechseln auf Mobilgeräten</div>
+      </div>
+    </div>
+    <div class="road-preview">
+      <div class="lane-line"></div>
+      <div class="lane-line"></div>
+    </div>
+  </div>
+
+  <!-- Spielbildschirm -->
+  <div id="screen-game" class="screen">
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">Strecke</span>
+        <span id="hud-distance">0 m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Geschw.</span>
+        <span id="hud-speed">60 km/h</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Bestzeit</span>
+        <span id="hud-highscore">0 m</span>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <div class="touch-zones">
+      <div id="touch-left" class="touch-zone">‹</div>
+      <div id="touch-right" class="touch-zone">›</div>
+    </div>
+  </div>
+
+  <!-- Game-Over-Bildschirm -->
+  <div id="screen-gameover" class="screen">
+    <div class="gameover-content">
+      <h2 class="gameover-title">Kollision!</h2>
+      <div class="result-card">
+        <div class="result-row">
+          <span>Gefahrene Strecke</span>
+          <span id="result-distance" class="result-value">0 m</span>
+        </div>
+        <div class="result-row">
+          <span>Höchstgeschwindigkeit</span>
+          <span id="result-speed" class="result-value">0 km/h</span>
+        </div>
+        <div class="result-row highlight">
+          <span>Bestleistung</span>
+          <span id="result-highscore" class="result-value">0 m</span>
+        </div>
+      </div>
+      <div id="new-record" class="new-record hidden">🏆 Neuer Rekord!</div>
+      <button id="btn-restart" class="btn-primary">Nochmal fahren</button>
+      <button id="btn-menu" class="btn-secondary">Hauptmenü</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
